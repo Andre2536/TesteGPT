@@ -2,25 +2,25 @@ const prisma = require("../config/prisma");
 
 class UserRepository {
   async create(data) {
-    return prisma.users.create({
+    return prisma.user.create({
       data
     });
   }
 
   async findByEmail(email) {
-    return prisma.users.findUnique({
+    return prisma.user.findUnique({
       where: { email }
     });
   }
 
   async findById(id) {
-    return prisma.users.findUnique({
+    return prisma.user.findUnique({
       where: { id }
     });
   }
 
   async findAll() {
-    return prisma.users.findMany({
+    return prisma.user.findMany({
       select: {
         id: true,
         name: true,
@@ -34,7 +34,7 @@ class UserRepository {
   }
 
   async update(id, data) {
-    return prisma.users.update({
+    return prisma.user.update({
       where: { id },
       data,
       select: {
@@ -47,7 +47,7 @@ class UserRepository {
   }
 
   async delete(id) {
-    return prisma.users.delete({
+    return prisma.user.delete({
       where: { id }
     });
   }
